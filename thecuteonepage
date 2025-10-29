@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time to Smile 💛</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(180deg, #fff7f0, #fff0f5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Boîte lettre ultra mignonne */
+    .card {
+      background: #fff8f5;
+      border-radius: 35px;
+      padding: 40px 50px;
+      box-shadow: 0 12px 30px rgba(255, 127, 127, 0.25);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      max-width: 380px;
+      width: 90%;
+      border: 2px dashed #ffd1dc;
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      color: #ff7f7f;
+      font-size: 26px;
+      margin: 0 0 12px;
+      text-shadow: 2px 2px 10px rgba(255, 182, 193, 0.4);
+      text-align: center;
+    }
+
+    #counter {
+      margin: 12px 0;
+      font-size: 16px;
+      color: #ff7f7f;
+      text-shadow: 1px 1px 6px rgba(255, 182, 193, 0.3);
+      text-align: center;
+    }
+
+    #button {
+      background-color: #ffd1dc;
+      border: none;
+      border-radius: 35px;
+      padding: 14px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.3s, box-shadow 0.3s;
+      color: #fff;
+      box-shadow: 0 5px 15px rgba(255, 127, 127, 0.3);
+      display: inline-block;
+    }
+
+    #button:hover {
+      background-color: #ff9bbd;
+      transform: scale(1.15) rotate(-2deg);
+      box-shadow: 0 8px 20px rgba(255, 127, 127, 0.4);
+    }
+
+    #message, #fromManon {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+      margin-top: 15px;
+      color: #ff7f7f;
+      text-align: center;
+      line-height: 1.5;
+      text-shadow: 1px 1px 8px rgba(255, 182, 193, 0.3);
+    }
+
+    #message {
+      font-size: 18px;
+      background: #fff7f0;
+      padding: 15px 20px;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(255,127,127,0.2);
+      border: 1px dashed #ffb6c1;
+    }
+
+    #fromManon {
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    #gif {
+      margin: 15px auto 0 auto;
+      display: none;
+      opacity: 0;
+      max-width: 250px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 127, 127, 0.4);
+      transition: opacity 1s ease;
+    }
+
+    .bg-element {
+      position: absolute;
+      font-size: 20px;
+      z-index: 0;
+      user-select: none;
+      pointer-events: none;
+      transform: rotate(0deg);
+      opacity: 0.7;
+    }
+
+    .sun {
+      position: absolute;
+      font-size: 24px;
+      animation: float 3s ease-out forwards;
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0,0) scale(1) rotate(0deg); }
+      100% { transform: translate(var(--x), var(--y)) scale(0.6) rotate(var(--rot)); opacity: 0; }
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 14px;
+      opacity: 1;
+      pointer-events: none;
+      animation: sparkle 0.8s ease-out forwards;
+      z-index: 3;
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 1; transform: translate(0,0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(0.5); }
+    }
+
+    #musicToggle {
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: none;
+      background-color: #ffe4e1;
+      color: #ff7f7f;
+      font-family: 'Fredoka One', cursive;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Click the button 💛</h1>
+    <div id="counter">Clicks: 0 / 40</div>
+    <button id="button">Click me 💛</button>
+    <div id="message">Congrats for clicking 40 times! Surprise! I love you!! This is a smile reminder, hehe just for you. You're doing great, you're loved and always the cutest 💕</div>
+    <div id="fromManon">From Manon, with love 💌</div>
+    <img id="gif" src="https://i.pinimg.com/originals/c0/68/60/c06860b058d7aadaa28874be0a723947.gif" alt="Time to Smile GIF">
+    <button id="musicToggle">🔊 Play/Pause Music</button>
+  </div>
+
+  <audio id="bgMusic" loop autoplay>
+    <source src="https://www.orangefreesounds.com/wp-content/uploads/2018/01/Clair-de-lune-piano.mp3" type="audio/mpeg">
+    Votre navigateur ne supporte pas la balise audio.
+  </audio>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    bgMusic.volume = 0.1;
+
+    const musicToggle = document.getElementById('musicToggle');
+    musicToggle.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.textContent = "🔇 Pause Music";
+      } else {
+        bgMusic.pause();
+        musicToggle.textContent = "🔊 Play Music";
+      }
+    });
+
+    let clickCount = 0;
+    const maxClicks = 40;
+    const button = document.getElementById('button');
+    const message = document.getElementById('message');
+    const fromManon = document.getElementById('fromManon');
+    const gif = document.getElementById('gif');
+    const body = document.body;
+    const counter = document.getElementById('counter');
+
+    const messages = [
+      "You're doing great 💛",
+      "Keep going gently 🌸",
+      "Sunshine for you 🌞",
+      "Almost there 😊",
+      "A little smile 💛",
+      "You make me happy 💕",
+      "Shine bright softly 🌞",
+      "Keep clicking 🌼",
+      "Hugs to you 🤗",
+      "Joy is coming 🌸",
+      "Feel the warmth 💛",
+      "You are loved 💕",
+      "Sunbeam incoming 🌞",
+      "Peaceful moment 🌸",
+      "Gentle smile 😊",
+      "Almost 40 💛",
+      "Soft light 🌞",
+      "Keep your heart happy 💕",
+      "Click softly 🌼",
+      "Tiny joy 🌸"
+    ];
+
+    // Fond animé
+    const bgElements = [];
+    const numElements = 30;
+    const emojis = ['🌞','🌸','⭐','💖','🦋'];
+    for(let i=0;i<numElements;i++){
+      const elem = document.createElement('div');
+      elem.className = 'bg-element';
+      elem.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      elem.style.top = Math.random() * window.innerHeight + 'px';
+      elem.style.left = Math.random() * window.innerWidth + 'px';
+      elem.speedY = 0.02 + Math.random() * 0.05;
+      elem.speedX = (Math.random() - 0.5) * 0.05;
+      elem.rotation = (Math.random() * 60 - 30) + 'deg';
+      elem.style.transform = `rotate(${elem.rotation})`;
+      bgElements.push(elem);
+      body.appendChild(elem);
+    }
+
+    function animateBackground(){
+      bgElements.forEach(el => {
+        let top = parseFloat(el.style.top);
+        let left = parseFloat(el.style.left);
+        top += el.speedY;
+        left += el.speedX;
+        if(top > window.innerHeight) top = -50;
+        if(left > window.innerWidth) left = -50;
+        if(left < -50) left = window.innerWidth;
+        el.style.top = top + 'px';
+        el.style.left = left + 'px';
+      });
+      requestAnimationFrame(animateBackground);
+    }
+    animateBackground();
+
+    function createSparkle(x, y){
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      const emojisSparkle = ['✨','🌟','💖','🌸','🦋'];
+      sparkle.textContent = emojisSparkle[Math.floor(Math.random()*emojisSparkle.length)];
+      sparkle.style.left = x + 'px';
+      sparkle.style.top = y + 'px';
+      const sx = (Math.random() * 100 - 50) + 'px';
+      const sy = (Math.random() * -100 - 20) + 'px';
+      sparkle.style.setProperty('--sx', sx);
+      sparkle.style.setProperty('--sy', sy);
+      body.appendChild(sparkle);
+      setTimeout(()=> sparkle.remove(), 800);
+    }
+
+    button.addEventListener('click', (e) => {
+      clickCount++;
+      button.style.transform = 'scale(1.2)';
+      setTimeout(()=> button.style.transform = 'scale(1)',150);
+
+      if(clickCount < maxClicks){
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        counter.textContent = `Clicks: ${clickCount} / ${maxClicks} — ${randomMsg}`;
+      } else {
+        counter.textContent = `Clicks: ${clickCount} / ${maxClicks}`;
+        button.style.display = 'none';
+        message.style.display = 'block';
+        fromManon.style.display = 'block';
+        gif.style.display = 'block';
+        setTimeout(()=>{ 
+          message.style.opacity = 1; 
+          fromManon.style.opacity = 1; 
+          gif.style.opacity = 1; 
+        }, 50);
+      }
+
+      const floating = document.createElement('div');
+      floating.className = 'sun';
+      const emojisClick = ['🌞','⭐','💖','🌸','🦋'];
+      floating.textContent = emojisClick[Math.floor(Math.random()*emojisClick.length)];
+      const x = (Math.random() * 150 - 75) + 'px';
+      const y = (Math.random() * -150 - 50) + 'px';
+      const rotation = (Math.random() * 60 - 30) + 'deg';
+      floating.style.setProperty('--x', x);
+      floating.style.setProperty('--y', y);
+      floating.style.setProperty('--rot', rotation);
+      floating.style.left = e.clientX - 12 + 'px';
+      floating.style.top = e.clientY - 12 + 'px';
+      body.appendChild(floating);
+      setTimeout(() => floating.remove(), 1500);
+
+      for(let i=0;i<3;i++){
+        createSparkle(e.clientX, e.clientY);
+      }
+    });
+  </script>
+</body>
+</html>
